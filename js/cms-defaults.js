@@ -21,12 +21,12 @@ window.CREATIVE_BIZ_CMS_DEFAULT = {
     { "id": "vid-06", "platform": "youtube", "format": "short", "code": "akrAjn0Lap8", "title": "PRO, GRO & Government Portal Compliance in KSA", "category": "Client Stories", "featured": false, "customThumb": "" },
     { "id": "vid-07", "platform": "youtube", "format": "short", "code": "7SyV3YhrGtQ", "title": "Vision 2030 Opportunities for Foreign Entrepreneurs", "category": "KSA Insights", "featured": false, "customThumb": "" },
     { "id": "vid-08", "platform": "youtube", "format": "short", "code": "MLGD-Wqm2QA", "title": "Launching Your Enterprise with Creative Biz KSA", "category": "Client Stories", "featured": false, "customThumb": "" },
-    { "id": "vid-09", "platform": "instagram", "format": "reel", "code": "Dfpm3gJx1Ja", "title": "Creative Biz KSA Spotlight — Investor Success Reel", "category": "Reels", "featured": false, "customThumb": "" },
-    { "id": "vid-10", "platform": "instagram", "format": "reel", "code": "Dbv5zhsNonj", "title": "Saudi Market Expansion & Licensing Insights", "category": "Reels", "featured": false, "customThumb": "" },
-    { "id": "vid-11", "platform": "instagram", "format": "reel", "code": "DZFKDN8JDOC", "title": "Inside Creative Biz — Jeddah & Dammam Operations", "category": "Reels", "featured": false, "customThumb": "" },
-    { "id": "vid-12", "platform": "instagram", "format": "reel", "code": "DVq3_4SkbZQ", "title": "Foreign Company Registration Step-by-Step Reel", "category": "Reels", "featured": false, "customThumb": "" },
-    { "id": "vid-13", "platform": "instagram", "format": "reel", "code": "DUiS1k8kVt1", "title": "Corporate Compliance, VAT & ZATCA Quick Guide", "category": "Reels", "featured": false, "customThumb": "" },
-    { "id": "vid-14", "platform": "instagram", "format": "reel", "code": "Dc0uVGgMTX9", "title": "Partner Milestones & Vision 2030 Growth Stories", "category": "Reels", "featured": false, "customThumb": "" }
+    { "id": "vid-09", "platform": "instagram", "format": "reel", "code": "Dfpm3gJx1Ja", "title": "Creative Biz KSA Spotlight — Investor Success Reel", "category": "Reels", "featured": false, "customThumb": "images/partner-waqas.jpg" },
+    { "id": "vid-10", "platform": "instagram", "format": "reel", "code": "Dbv5zhsNonj", "title": "Saudi Market Expansion & Licensing Insights", "category": "Reels", "featured": false, "customThumb": "images/team-group.png" },
+    { "id": "vid-11", "platform": "instagram", "format": "reel", "code": "DZFKDN8JDOC", "title": "Inside Creative Biz — Jeddah & Dammam Operations", "category": "Reels", "featured": false, "customThumb": "images/corporate-office.jpg" },
+    { "id": "vid-12", "platform": "instagram", "format": "reel", "code": "DVq3_4SkbZQ", "title": "Foreign Company Registration Step-by-Step Reel", "category": "Reels", "featured": false, "customThumb": "images/partner-ahmad-kabeer.jpg" },
+    { "id": "vid-13", "platform": "instagram", "format": "reel", "code": "DUiS1k8kVt1", "title": "Corporate Compliance, VAT & ZATCA Quick Guide", "category": "Reels", "featured": false, "customThumb": "images/corporate-advisor.jpg" },
+    { "id": "vid-14", "platform": "instagram", "format": "reel", "code": "Dc0uVGgMTX9", "title": "Partner Milestones & Vision 2030 Growth Stories", "category": "Reels", "featured": false, "customThumb": "images/partner-anwar-ul-haq.jpg" }
   ],
   "posts": [
     {

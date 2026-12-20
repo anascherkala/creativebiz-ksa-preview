@@ -223,6 +223,32 @@
     }
   });
 
+  // Auto-compress uploaded cover image (great for Instagram Reels)
+  const thumbFileInput = document.getElementById('video-thumb-file');
+  if (thumbFileInput) {
+    thumbFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById('video-thumb').value = canvas.toDataURL('image/jpeg', 0.78);
+          showToast('Cover thumbnail compressed & ready! Click Save/Add.');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderVideoList() {
     const listEl = document.getElementById('admin-video-list');
     if (!cmsData.videos.length) {

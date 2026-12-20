@@ -121,8 +121,14 @@
 
             <div class="admin-grid-2">
               <div class="form-group">
-                <label for="video-thumb">Custom Cover Image URL (Optional — great for Instagram Reels)</label>
-                <input type="text" id="video-thumb" class="form-control" placeholder="Leave blank for automatic YouTube thumbnail or branded Reel cover" />
+                <label for="video-thumb">Custom Cover Thumbnail (URL or Upload Screenshot — great for Reels)</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="text" id="video-thumb" class="form-control" placeholder="Paste image path/URL or click Upload" style="flex:1;" />
+                  <label class="btn btn--glass btn--sm" style="cursor:pointer;flex-shrink:0;">
+                    <span>Upload</span>
+                    <input type="file" id="video-thumb-file" accept="image/*" style="display:none;" />
+                  </label>
+                </div>
               </div>
 
               <div class="form-group" style="justify-content:flex-end;">
