@@ -637,16 +637,16 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 160px;
-    height: 160px;
-    margin-left: -80px;
-    margin-top: -80px;
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    margin-top: -28px;
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      rgba(52, 211, 153, 0.14) 0%,
-      rgba(224, 190, 98, 0.05) 38%,
-      transparent 68%
+      rgba(52, 211, 153, 0.16) 0%,
+      rgba(224, 190, 98, 0.05) 36%,
+      transparent 64%
     );
     pointer-events: none;
     z-index: 3;
