@@ -230,6 +230,9 @@
 
     let activeFilter = 'all';
     let isExpanded = false;
+    let railRaf = null;
+    let railPaused = false;
+    let railPos = 0;
 
     const ytCount = videos.filter((v) => v.platform === 'youtube').length;
     const igCount = videos.filter((v) => v.platform === 'instagram').length;
@@ -250,6 +253,63 @@
       });
     }
 
+    function stopAutoScroll() {
+      if (railRaf) {
+        cancelAnimationFrame(railRaf);
+        railRaf = null;
+      }
+    }
+
+    function startAutoScroll() {
+      stopAutoScroll();
+      if (isExpanded) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      railPos = railEl.scrollLeft;
+      const step = () => {
+        if (!isExpanded && !railPaused) {
+          const half = railEl.scrollWidth / 2;
+          if (half > railEl.clientWidth) {
+            railPos += 0.55;
+            if (railPos >= half) railPos -= half;
+            railEl.scrollLeft = railPos;
+          }
+        } else {
+          railPos = railEl.scrollLeft;
+        }
+        railRaf = requestAnimationFrame(step);
+      };
+      railRaf = requestAnimationFrame(step);
+    }
+
+    function buildCardHtml(v, idx, clone) {
+      const thumb = getVideoThumb(v);
+      const isIg = v.platform === 'instagram';
+      const label = isIg ? 'Reel' : (v.format === 'short' ? 'Short' : 'Video');
+      const num = String(idx + 1).padStart(2, '0');
+      return (
+        '<article class="media-card ' + (isIg ? 'media-card--ig' : '') + '" data-play-id="' + escHtml(v.id) + '" ' + (clone ? 'aria-hidden="true"' : 'tabindex="0" role="button" aria-label="Play ' + escHtml(v.title) + '"') + '>' +
+          '<div class="media-card__thumb">' +
+            (thumb
+              ? '<img src="' + escHtml(thumb) + '" alt="' + (clone ? '' : escHtml(v.title)) + '" loading="lazy" />'
+              : '<div class="media-ig-cover">' +
+                  '<div class="media-ig-cover__ring"></div>' +
+                  '<span class="media-ig-cover__code">CB // ' + num + '</span>' +
+                  '<span class="media-ig-cover__tag">Instagram Reel</span>' +
+                '</div>') +
+            '<div class="media-card__play" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+            '</div>' +
+            '<span class="media-card__badge ' + (isIg ? 'media-card__badge--ig' : '') + '">' + escHtml(label) + '</span>' +
+          '</div>' +
+          '<div class="media-card__info">' +
+            '<div class="media-card__cat">' + escHtml(v.category || 'Briefing') + '</div>' +
+            '<h4 class="media-card__title">' + escHtml(v.title) + '</h4>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
     function renderRail() {
       const list = videos.filter((v) => {
         if (activeFilter === 'youtube') return v.platform === 'youtube';
@@ -259,38 +319,32 @@
 
       railEl.classList.toggle('media-rail--grid', isExpanded);
 
-      railEl.innerHTML = list.map((v, idx) => {
-        const thumb = getVideoThumb(v);
-        const isIg = v.platform === 'instagram';
-        const label = isIg ? 'Reel' : (v.format === 'short' ? 'Short' : 'Video');
-        const num = String(idx + 1).padStart(2, '0');
-        return (
-          '<article class="media-card ' + (isIg ? 'media-card--ig' : '') + '" data-play-id="' + escHtml(v.id) + '" tabindex="0" role="button" aria-label="Play ' + escHtml(v.title) + '">' +
-            '<div class="media-card__thumb">' +
-              (thumb
-                ? '<img src="' + escHtml(thumb) + '" alt="' + escHtml(v.title) + '" loading="lazy" />'
-                : '<div class="media-ig-cover">' +
-                    '<div class="media-ig-cover__ring"></div>' +
-                    '<span class="media-ig-cover__code">CB // ' + num + '</span>' +
-                    '<span class="media-ig-cover__tag">Instagram Reel</span>' +
-                  '</div>') +
-              '<div class="media-card__play" aria-hidden="true">' +
-                '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
-              '</div>' +
-              '<span class="media-card__badge ' + (isIg ? 'media-card__badge--ig' : '') + '">' + escHtml(label) + '</span>' +
-            '</div>' +
-            '<div class="media-card__info">' +
-              '<div class="media-card__cat">' + escHtml(v.category || 'Briefing') + '</div>' +
-              '<h4 class="media-card__title">' + escHtml(v.title) + '</h4>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
+      const primaryHtml = list.map((v, idx) => buildCardHtml(v, idx, false)).join('');
+      const cloneHtml = (!isExpanded && list.length > 3)
+        ? list.map((v, idx) => buildCardHtml(v, idx, true)).join('')
+        : '';
+
+      railEl.innerHTML = primaryHtml + cloneHtml;
+      railEl.scrollLeft = 0;
+      railPos = 0;
 
       if (expandBtn) {
         expandBtn.textContent = isExpanded ? 'Switch to Compact Rail' : 'View All ' + list.length + ' Videos';
       }
+
+      if (!isExpanded && list.length > 3) {
+        startAutoScroll();
+      } else {
+        stopAutoScroll();
+      }
     }
+
+    railEl.addEventListener('mouseenter', () => { railPaused = true; });
+    railEl.addEventListener('mouseleave', () => { railPaused = false; railPos = railEl.scrollLeft; });
+    railEl.addEventListener('touchstart', () => { railPaused = true; }, { passive: true });
+    railEl.addEventListener('touchend', () => { setTimeout(() => { railPaused = false; railPos = railEl.scrollLeft; }, 1600); }, { passive: true });
+    railEl.addEventListener('focusin', () => { railPaused = true; });
+    railEl.addEventListener('focusout', () => { railPaused = false; railPos = railEl.scrollLeft; });
 
     function bindPlay(container) {
       container.addEventListener('click', (e) => {
@@ -323,12 +377,16 @@
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
+        railPaused = true;
         railEl.scrollBy({ left: -340, behavior: 'smooth' });
+        setTimeout(() => { railPos = railEl.scrollLeft; railPaused = false; }, 650);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
+        railPaused = true;
         railEl.scrollBy({ left: 340, behavior: 'smooth' });
+        setTimeout(() => { railPos = railEl.scrollLeft; railPaused = false; }, 650);
       });
     }
 

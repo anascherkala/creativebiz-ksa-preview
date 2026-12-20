@@ -613,3 +613,121 @@
     min-height: 290px;
   }
 }
+
+/* Smooth edge fade on auto-scrolling media rail */
+.media-rail:not(.media-rail--grid) {
+  scroll-snap-type: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+/* ==========================================================================
+   EXECUTIVE FULL-SITE MOUSE-TRACKING AURA, MAGNETIC RING & SPARK TRAIL
+   ========================================================================== */
+.cursor-aura,
+.cursor-ring,
+.cursor-dot,
+#cursor-trail-canvas {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-aura {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 440px;
+    margin-left: -220px;
+    margin-top: -220px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(52, 211, 153, 0.14) 0%,
+      rgba(224, 190, 98, 0.06) 36%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: transform;
+  }
+
+  #cursor-trail-canvas {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9997;
+  }
+
+  .cursor-ring {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(52, 211, 153, 0.65);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.25), inset 0 0 10px rgba(243, 217, 139, 0.12);
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.24s ease,
+                background 0.24s ease,
+                box-shadow 0.24s ease,
+                opacity 0.3s ease;
+    will-change: transform;
+  }
+
+  .cursor-ring.is-hover {
+    width: 54px;
+    height: 54px;
+    margin-left: -27px;
+    margin-top: -27px;
+    border-color: rgba(243, 217, 139, 0.88);
+    background: rgba(52, 211, 153, 0.08);
+    box-shadow: 0 0 26px rgba(243, 217, 139, 0.32);
+  }
+
+  .cursor-ring.is-down {
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    margin-top: -13px;
+    border-color: #fff;
+  }
+
+  .cursor-dot {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--gold-300);
+    box-shadow: 0 0 10px var(--emerald-400), 0 0 18px rgba(243, 217, 139, 0.85);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.12s ease;
+    will-change: transform;
+  }
+
+  .cursor-visible {
+    opacity: 1 !important;
+  }
+}

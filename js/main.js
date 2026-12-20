@@ -491,4 +491,133 @@
       draw();
     }
   }
+
+  /* 13. EXECUTIVE FULL-SITE MOUSE-TRACKING AURA, MAGNETIC RING & SPARK TRAIL */
+  if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const aura = document.createElement('div');
+    aura.className = 'cursor-aura';
+    aura.setAttribute('aria-hidden', 'true');
+
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    const trailCanvas = document.createElement('canvas');
+    trailCanvas.id = 'cursor-trail-canvas';
+    trailCanvas.setAttribute('aria-hidden', 'true');
+
+    document.body.appendChild(aura);
+    document.body.appendChild(trailCanvas);
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+
+    const tctx = trailCanvas.getContext('2d');
+    const tdpr = Math.min(window.devicePixelRatio || 1, 2);
+    let tw = 0;
+    let th = 0;
+
+    const resizeTrail = () => {
+      tw = window.innerWidth;
+      th = window.innerHeight;
+      trailCanvas.width = tw * tdpr;
+      trailCanvas.height = th * tdpr;
+      if (tctx) tctx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
+    };
+    resizeTrail();
+    window.addEventListener('resize', resizeTrail);
+
+    let mx = -200;
+    let my = -200;
+    let rx = -200;
+    let ry = -200;
+    let ax = -200;
+    let ay = -200;
+    let lastSpawnX = -200;
+    let lastSpawnY = -200;
+    let visible = false;
+    const sparks = [];
+
+    const interactiveSel = 'a, button, .glass-card, .media-card, .media-spot-card, .roadmap-step, .insight-card, .partner-card, .faq-trigger, input, select, textarea';
+
+    window.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!visible) {
+        visible = true;
+        rx = mx;
+        ry = my;
+        ax = mx;
+        ay = my;
+        aura.classList.add('cursor-visible');
+        ring.classList.add('cursor-visible');
+        dot.classList.add('cursor-visible');
+      }
+
+      const overInteractive = Boolean(e.target && e.target.closest && e.target.closest(interactiveSel));
+      ring.classList.toggle('is-hover', overInteractive);
+
+      const dist = Math.hypot(mx - lastSpawnX, my - lastSpawnY);
+      if (dist > 14) {
+        lastSpawnX = mx;
+        lastSpawnY = my;
+        sparks.push({
+          x: mx + (Math.random() - 0.5) * 6,
+          y: my + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: (Math.random() - 0.5) * 0.65 - 0.2,
+          r: 1.3 + Math.random() * 1.4,
+          life: 1,
+          gold: Math.random() > 0.45,
+        });
+        if (sparks.length > 36) sparks.shift();
+      }
+    });
+
+    window.addEventListener('mousedown', () => ring.classList.add('is-down'));
+    window.addEventListener('mouseup', () => ring.classList.remove('is-down'));
+    document.addEventListener('mouseleave', () => {
+      visible = false;
+      aura.classList.remove('cursor-visible');
+      ring.classList.remove('cursor-visible');
+      dot.classList.remove('cursor-visible');
+    });
+
+    const animateCursor = () => {
+      requestAnimationFrame(animateCursor);
+
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ax += (mx - ax) * 0.08;
+      ay += (my - ay) * 0.08;
+
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      aura.style.transform = 'translate3d(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px,0)';
+
+      if (tctx) {
+        tctx.clearRect(0, 0, tw, th);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life -= 0.032;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          tctx.beginPath();
+          tctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+          tctx.fillStyle = s.gold
+            ? 'rgba(243,217,139,' + (s.life * 0.72).toFixed(2) + ')'
+            : 'rgba(52,211,153,' + (s.life * 0.68).toFixed(2) + ')';
+          tctx.fill();
+        }
+      }
+    };
+    requestAnimationFrame(animateCursor);
+  }
 })();
