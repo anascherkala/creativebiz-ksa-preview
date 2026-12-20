@@ -922,7 +922,6 @@ select {
 }
 
 #services .bento-grid .glass-card:nth-child(1) {
-  grid-column: span 2;
   background:
     radial-gradient(circle at 92% 18%, rgba(224, 190, 98, 0.16), transparent 46%),
     radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.2), transparent 52%),
@@ -931,7 +930,6 @@ select {
 }
 
 #services .bento-grid .glass-card:nth-child(6) {
-  grid-column: span 2;
   background:
     radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.18), transparent 50%),
     var(--bg-glass);
@@ -979,12 +977,7 @@ select {
   margin-top: 14px;
 }
 
-#services .bento-grid .glass-card:nth-child(1) .service-card__list,
-#services .bento-grid .glass-card:nth-child(6) .service-card__list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 24px;
-}
+/* All 6 services sit in a clean 3x2 balanced grid with single-column feature lists */
 
 .service-card__list li {
   font-size: 0.93rem;
