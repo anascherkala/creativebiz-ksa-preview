@@ -637,16 +637,16 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 440px;
-    height: 440px;
-    margin-left: -220px;
-    margin-top: -220px;
+    width: 160px;
+    height: 160px;
+    margin-left: -80px;
+    margin-top: -80px;
     border-radius: 50%;
     background: radial-gradient(
       circle,
       rgba(52, 211, 153, 0.14) 0%,
-      rgba(224, 190, 98, 0.06) 36%,
-      transparent 70%
+      rgba(224, 190, 98, 0.05) 38%,
+      transparent 68%
     );
     pointer-events: none;
     z-index: 3;
@@ -670,13 +670,13 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 34px;
-    height: 34px;
-    margin-left: -17px;
-    margin-top: -17px;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
     border-radius: 50%;
     border: 1.5px solid rgba(52, 211, 153, 0.65);
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.25), inset 0 0 10px rgba(243, 217, 139, 0.12);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.24), inset 0 0 8px rgba(243, 217, 139, 0.1);
     pointer-events: none;
     z-index: 9998;
     opacity: 0;
@@ -691,13 +691,13 @@
   }
 
   .cursor-ring.is-hover {
-    width: 54px;
-    height: 54px;
-    margin-left: -27px;
-    margin-top: -27px;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
     border-color: rgba(243, 217, 139, 0.88);
     background: rgba(52, 211, 153, 0.08);
-    box-shadow: 0 0 26px rgba(243, 217, 139, 0.32);
+    box-shadow: 0 0 18px rgba(243, 217, 139, 0.3);
   }
 
   .cursor-ring.is-down {
