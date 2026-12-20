@@ -7,6 +7,7 @@
   <meta name="description" content="Start your business in Saudi Arabia with 100% foreign ownership and without Kafeel. MISA licensing, Commercial Registration, PRO &amp; GRO, ZATCA tax compliance, and Vision 2030 investor support." />
   <link rel="icon" type="image/png" href="images/logo-mark.png" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/media-cms.css" />
 </head>
 <body>
   <div class="bg-grid-overlay" aria-hidden="true"></div>
@@ -23,9 +24,10 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html" class="active">Home</a>
         <a href="services.html">Services</a>
+        <a href="#media">Media</a>
         <a href="#process">Process</a>
+        <a href="#insights">Insights</a>
         <a href="#founders">Founders</a>
-        <a href="#faq">FAQ</a>
         <a href="contact.html">Contact</a>
       </nav>
 
@@ -50,7 +52,9 @@
     <button class="mobile-drawer__close" aria-label="Close menu">&times;</button>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
+    <a href="#media">Media &amp; Briefings</a>
     <a href="#process">9-Step Registration</a>
+    <a href="#insights">Insights &amp; Updates</a>
     <a href="#founders">Founders</a>
     <a href="#faq">FAQ</a>
     <a href="contact.html">Contact &amp; Offices</a>
@@ -66,14 +70,14 @@
         <div>
           <div class="eyebrow hero-anim">
             <span class="pulse-dot"></span>
-            <span>Best Company Formation Consultants in Saudi Arabia</span>
+            <span data-cms="heroEyebrow">Best Company Formation Consultants in Saudi Arabia</span>
           </div>
 
           <h1 class="hero__title hero-anim">
             Start Your Business in <span class="text-gradient">Saudi Arabia</span> with <span class="text-gradient-gold">100% Ownership</span>
           </h1>
 
-          <p class="hero__desc hero-anim">
+          <p class="hero__desc hero-anim" data-cms="heroDesc">
             Fast &amp; Secure Process — establish your company in the Kingdom <strong>Without Kafeel</strong>. From MISA licensing and Commercial Registration to PRO, GRO, ZATCA tax compliance, and ongoing corporate growth under Vision 2030.
           </p>
 
@@ -250,6 +254,40 @@
           </ul>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE MEDIA & BRIEFINGS GALLERY (CMS-POWERED) -->
+  <section class="section section--tight" id="media">
+    <div class="container">
+      <div class="section-header section-header--split reveal-up">
+        <div style="max-width:700px;">
+          <div class="eyebrow eyebrow--gold">
+            <span class="pulse-dot"></span>
+            <span id="media-total-count">Executive Media &amp; Briefings</span>
+          </div>
+          <h2 class="section-title">Inside <span class="text-gradient-gold">Creative Biz KSA</span> in Action</h2>
+          <p class="section-subtitle">
+            Client license handovers, MISA regulatory walkthroughs, and quick investor briefings from our Jeddah and Dammam advisory desks.
+          </p>
+        </div>
+        <button type="button" class="btn btn--glass btn--sm" id="media-expand-btn">View All Videos</button>
+      </div>
+
+      <!-- Featured Spotlight Split -->
+      <div class="media-spotlight reveal-up" id="media-spotlight"></div>
+
+      <!-- Filter Tabs & Rail Controls -->
+      <div class="media-toolbar reveal-up">
+        <div class="media-filters" id="media-filters"></div>
+        <div class="media-controls">
+          <button type="button" class="media-arrow" id="media-rail-prev" aria-label="Scroll videos left">&#8592;</button>
+          <button type="button" class="media-arrow" id="media-rail-next" aria-label="Scroll videos right">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- Compact Horizontal Corporate Rail (Expandable to Grid) -->
+      <div class="media-rail" id="media-rail"></div>
     </div>
   </section>
 
@@ -439,6 +477,23 @@
     </div>
   </section>
 
+  <!-- LATEST UPDATES & CORPORATE INSIGHTS (CMS-POWERED) -->
+  <section class="section section--tight" id="insights">
+    <div class="container">
+      <div class="section-header section-header--split reveal-up">
+        <div style="max-width:680px;">
+          <div class="eyebrow"><span>Corporate Briefings</span></div>
+          <h2 class="section-title">Latest <span class="text-gradient">Updates &amp; Insights</span></h2>
+          <p class="section-subtitle">
+            Regulatory briefings, Saudi Vision 2030 updates, and practical company formation guidance published by our advisory team.
+          </p>
+        </div>
+      </div>
+
+      <div class="insights-grid" id="insights-grid"></div>
+    </div>
+  </section>
+
   <!-- CLIENT TESTIMONIALS MARQUEE (ALL 9 REAL REVIEWS) -->
   <section class="section section--tight" id="reviews">
     <div class="container">
@@ -554,7 +609,7 @@
         <div>
           <h4 class="footer__heading">Jeddah Office</h4>
           <p class="footer__office">
-            <strong>Saturday – Thursday: 10 AM – 11 PM</strong>
+            <strong data-cms="jeddahHours">Saturday – Thursday: 10 AM – 11 PM</strong>
             Near Nirala Restaurant, Prince Majid Road, Jeddah, KSA
           </p>
           <p class="footer__office" style="margin-top:16px;">
@@ -567,7 +622,7 @@
         <div>
           <h4 class="footer__heading">Dammam Office</h4>
           <p class="footer__office">
-            <strong>Sunday – Thursday: 11 AM – 10 PM</strong>
+            <strong data-cms="dammamHours">Sunday – Thursday: 11 AM – 10 PM</strong>
             King Khalid Road, Al Adamah District, Dammam, KSA
           </p>
           <p class="footer__office" style="margin-top:16px;">
@@ -579,17 +634,44 @@
 
       <div class="footer__bottom">
         <span>&copy; 2026 Creative Biz KSA. All rights reserved.</span>
-        <span>Business Setup in Saudi Arabia // Without Kafeel</span>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <span>Business Setup in Saudi Arabia // Without Kafeel</span>
+          <a href="admin.html" style="color:var(--emerald-400);font-family:var(--font-mono);font-size:0.78rem;">Admin Portal</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- YouTube Cinema Modal -->
+  <!-- Adaptive Cinema Modal (YouTube 16:9 + Shorts & Instagram Reels 9:16) -->
   <div class="modal-backdrop" id="video-modal" aria-hidden="true">
     <div class="modal-box">
-      <button type="button" class="modal-box__close" data-close-video aria-label="Close video">&times;</button>
+      <div class="modal-box__bar">
+        <span class="modal-box__title" id="video-modal-title">Creative Biz KSA Briefing</span>
+        <div class="modal-box__actions">
+          <a href="#" id="video-modal-external" target="_blank" rel="noopener" class="modal-box__ext" style="display:none;">Open Original</a>
+          <button type="button" class="modal-box__close" data-close-video aria-label="Close video">&times;</button>
+        </div>
+      </div>
       <div class="video-ratio">
-        <iframe id="video-modal-frame" title="Creative Biz KSA Overview Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="video-modal-frame" title="Creative Biz KSA Video Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Post Reader Modal -->
+  <div class="modal-backdrop" id="post-modal" aria-hidden="true">
+    <div class="modal-box post-modal-box">
+      <div class="modal-box__bar">
+        <span class="modal-box__title" id="post-modal-cat">Corporate Briefing</span>
+        <div class="modal-box__actions">
+          <span id="post-modal-date" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);"></span>
+          <button type="button" class="modal-box__close" data-close-post aria-label="Close post">&times;</button>
+        </div>
+      </div>
+      <div class="post-modal__content">
+        <img id="post-modal-img" class="post-modal__img" src="" alt="" style="display:none;" />
+        <h2 id="post-modal-title" style="font-family:var(--font-display);font-size:1.65rem;line-height:1.25;"></h2>
+        <div id="post-modal-body" class="post-modal__body"></div>
       </div>
     </div>
   </div>
@@ -601,6 +683,8 @@
   </a>
 
   <script src="js/site-data.js" defer></script>
+  <script src="js/cms-defaults.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/cms-engine.js" defer></script>
 </body>
 </html>

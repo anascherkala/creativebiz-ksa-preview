@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Studio — Creative Biz KSA</title>
+  <link rel="icon" type="image/png" href="images/logo-mark.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- LOGIN GATE -->
+  <section class="admin-auth" id="admin-auth">
+    <div class="admin-auth__card">
+      <img src="images/logo-white.png" alt="Creative Biz KSA" class="admin-auth__logo" />
+      <h1 class="admin-auth__title">Executive Admin Studio</h1>
+      <p class="admin-auth__sub">Manage videos, corporate posts, and site details for Creative Biz KSA.</p>
+
+      <form class="admin-auth__form" id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-pass">Admin Access Passcode</label>
+          <input type="password" id="admin-pass" class="form-control" placeholder="Enter admin passcode..." required autocomplete="current-password" />
+        </div>
+        <div class="admin-error" id="admin-login-error"></div>
+        <button type="submit" class="btn btn--gold" style="width:100%;">Unlock Admin Studio</button>
+      </form>
+
+      <div class="admin-auth__hint">
+        Preview Passcode: <strong>creativebiz2026</strong> (changeable in Settings)
+      </div>
+
+      <p style="margin-top:18px;font-size:0.84rem;color:var(--text-muted);">
+        <a href="index.html" style="color:var(--emerald-400);">&larr; Return to Creative Biz KSA Website</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ADMIN WORKSPACE SHELL -->
+  <div class="admin-shell" id="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        <img src="images/logo-white.png" alt="Creative Biz KSA" />
+        <span class="admin-badge">CMS</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin Navigation">
+        <button type="button" class="admin-nav__btn active" data-tab="videos">
+          <span>Video Gallery</span>
+          <span class="admin-nav__count" id="count-videos">0</span>
+        </button>
+        <button type="button" class="admin-nav__btn" data-tab="posts">
+          <span>Posts &amp; Updates</span>
+          <span class="admin-nav__count" id="count-posts">0</span>
+        </button>
+        <button type="button" class="admin-nav__btn" data-tab="site">
+          <span>Site Content &amp; Contacts</span>
+        </button>
+        <button type="button" class="admin-nav__btn" data-tab="publish">
+          <span>Publish &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <a href="index.html" target="_blank" class="btn btn--emerald btn--sm" style="width:100%;">Preview Live Site &#8599;</a>
+        <button type="button" id="admin-logout-btn" class="btn btn--glass btn--sm" style="width:100%;">Lock Studio</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 class="admin-topbar__title" id="admin-page-title">Video Gallery Manager</h1>
+          <p class="admin-topbar__sub" id="admin-page-sub">Paste any YouTube, YouTube Shorts, or Instagram Reel link to add it to your homepage showcase.</p>
+        </div>
+        <div class="admin-topbar__actions">
+          <span class="admin-status-pill" id="admin-save-status">
+            <span class="pulse-dot"></span>
+            <span>Ready</span>
+          </span>
+          <button type="button" class="btn btn--gold btn--sm" id="quick-publish-btn">Publish Live</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: VIDEO GALLERY MANAGER -->
+      <section class="admin-panel active" id="panel-videos">
+        <div class="admin-card">
+          <h2 class="admin-card__title" id="video-form-heading">Add New Video Link</h2>
+          <p class="admin-card__desc">Supports YouTube videos, YouTube Shorts, and Instagram Reels. Platform and thumbnail are detected automatically.</p>
+
+          <form id="video-form" style="display:flex;flex-direction:column;gap:16px;">
+            <input type="hidden" id="video-edit-id" value="" />
+
+            <div class="form-group">
+              <label for="video-url">YouTube or Instagram Link *</label>
+              <input type="text" id="video-url" class="form-control" placeholder="Paste YouTube video, YouTube Short, or Instagram Reel URL..." required />
+            </div>
+
+            <div class="admin-detect-box" id="video-detect-box" style="display:none;">
+              <span id="video-detect-text">Detected</span>
+              <span id="video-detect-code"></span>
+            </div>
+
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label for="video-title">Video Title *</label>
+                <input type="text" id="video-title" class="form-control" placeholder="e.g. MISA 100% Ownership Client Handover" required />
+              </div>
+
+              <div class="form-group">
+                <label for="video-category">Category Label</label>
+                <select id="video-category" class="form-control">
+                  <option value="Featured">Featured</option>
+                  <option value="KSA Insights">KSA Insights</option>
+                  <option value="Client Stories">Client Stories</option>
+                  <option value="Reels">Reels</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label for="video-thumb">Custom Cover Image URL (Optional — great for Instagram Reels)</label>
+                <input type="text" id="video-thumb" class="form-control" placeholder="Leave blank for automatic YouTube thumbnail or branded Reel cover" />
+              </div>
+
+              <div class="form-group" style="justify-content:flex-end;">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);">
+                  <input type="checkbox" id="video-featured" style="width:18px;height:18px;accent-color:#34d399;" />
+                  <span>Pin to Featured Spotlight (Top 2 large cards)</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn--gold" id="video-submit-btn">Add Video to Gallery</button>
+              <button type="button" class="btn btn--glass" id="video-cancel-btn" style="display:none;">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card__title">Published Videos</h2>
+          <p class="admin-card__desc">Reorder videos with Up/Down arrows, edit titles, or remove outdated items.</p>
+          <div class="admin-item-list" id="admin-video-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: POSTS & UPDATES MANAGER -->
+      <section class="admin-panel" id="panel-posts">
+        <div class="admin-card">
+          <h2 class="admin-card__title" id="post-form-heading">Create New Corporate Post</h2>
+          <p class="admin-card__desc">Publish announcements, Vision 2030 updates, or MISA guides directly to the homepage Insights section.</p>
+
+          <form id="post-form" style="display:flex;flex-direction:column;gap:16px;">
+            <input type="hidden" id="post-edit-id" value="" />
+
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label for="post-title">Post Title *</label>
+                <input type="text" id="post-title" class="form-control" placeholder="e.g. New Saudi MISA Entrepreneur License Updates" required />
+              </div>
+              <div class="admin-grid-2">
+                <div class="form-group">
+                  <label for="post-category">Category</label>
+                  <input type="text" id="post-category" class="form-control" value="Company News" />
+                </div>
+                <div class="form-group">
+                  <label for="post-date">Date</label>
+                  <input type="date" id="post-date" class="form-control" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="post-summary">Short Summary (shown on homepage card) *</label>
+              <input type="text" id="post-summary" class="form-control" placeholder="1–2 concise sentences summarizing the update..." required />
+            </div>
+
+            <div class="form-group">
+              <label for="post-content">Full Article Content *</label>
+              <textarea id="post-content" class="form-control" rows="5" placeholder="Write the full post content here (use blank lines between paragraphs)..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="post-image">Cover Image Path or URL (Optional)</label>
+              <input type="text" id="post-image" class="form-control" placeholder="e.g. images/corporate-office.jpg" />
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn--gold" id="post-submit-btn">Save Post</button>
+              <button type="button" class="btn btn--glass" id="post-cancel-btn" style="display:none;">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card__title">Published Posts</h2>
+          <p class="admin-card__desc">Edit or delete existing company updates.</p>
+          <div class="admin-item-list" id="admin-post-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SITE CONTENT & CONTACTS -->
+      <section class="admin-panel" id="panel-site">
+        <div class="admin-card">
+          <h2 class="admin-card__title">Homepage Copy, Banner &amp; Office Details</h2>
+          <p class="admin-card__desc">Update key text, optional top announcement banner, phone numbers, and office hours without touching code.</p>
+
+          <form id="site-form" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group">
+              <label for="site-announcement">Top Announcement Banner (leave blank to hide)</label>
+              <input type="text" id="site-announcement" class="form-control" placeholder="e.g. New Riyadh Consultation Desk Opening Soon — Book Your Free Session" />
+            </div>
+
+            <div class="form-group">
+              <label for="site-eyebrow">Hero Top Badge Text</label>
+              <input type="text" id="site-eyebrow" class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <label for="site-desc">Hero Description Paragraph</label>
+              <textarea id="site-desc" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="admin-grid-3">
+              <div class="form-group">
+                <label for="site-phone1">Primary Phone (Jeddah)</label>
+                <input type="text" id="site-phone1" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="site-phone2">Secondary Phone (Dammam)</label>
+                <input type="text" id="site-phone2" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="site-email">Official Email</label>
+                <input type="email" id="site-email" class="form-control" />
+              </div>
+            </div>
+
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label for="site-jeddah-hours">Jeddah Office Hours</label>
+                <input type="text" id="site-jeddah-hours" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="site-dammam-hours">Dammam Office Hours</label>
+                <input type="text" id="site-dammam-hours" class="form-control" />
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn--gold">Save Site Changes</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: PUBLISH & SETTINGS -->
+      <section class="admin-panel" id="panel-publish">
+        <div class="admin-card">
+          <h2 class="admin-card__title">One-Click Live Publishing (GitHub Pages / Cloudflare Pages)</h2>
+          <p class="admin-card__desc">
+            Every edit you make here saves instantly to this browser for immediate preview. To publish updates globally for all website visitors with zero server cost, connect a scoped GitHub token once below and click <strong>Publish Changes Live</strong>.
+          </p>
+
+          <form id="github-config-form" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label for="gh-repo">GitHub Repository (owner/repo)</label>
+                <input type="text" id="gh-repo" class="form-control" placeholder="anascherkala/creativebiz-ksa-preview" />
+              </div>
+              <div class="form-group">
+                <label for="gh-branch">Branch</label>
+                <input type="text" id="gh-branch" class="form-control" placeholder="main" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="gh-token">GitHub Fine-Grained Token (Contents: Read &amp; Write — stored only in this browser)</label>
+              <input type="password" id="gh-token" class="form-control" placeholder="github_pat_..." autocomplete="off" />
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn--glass">Save Connection</button>
+              <button type="button" class="btn btn--gold" id="publish-github-btn">Publish Changes Live to Website</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h2 class="admin-card__title">Backup &amp; Portable JSON</h2>
+            <p class="admin-card__desc">Download <code>cms-content.json</code> to commit manually, import a backup, or reset local preview edits.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--emerald btn--sm" id="export-json-btn">Download JSON</button>
+              <label class="btn btn--glass btn--sm" style="cursor:pointer;">
+                <span>Import JSON</span>
+                <input type="file" id="import-json-input" accept="application/json" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn--glass btn--sm" id="reset-draft-btn">Reset to Live Version</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Admin Passcode</h2>
+            <p class="admin-card__desc">Change the local access passcode for this browser before handing over.</p>
+            <form id="passcode-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input type="password" id="new-passcode" class="form-control" placeholder="New passcode (min 6 chars)" style="flex:1;min-width:180px;" required />
+              <button type="submit" class="btn btn--glass btn--sm">Update</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/cms-defaults.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
