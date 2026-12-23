@@ -1,0 +1,6 @@
+# Cloudflare Pages: old WordPress addresses go to the new pages
+/index.php/services/*  /services  301
+/index.php/services    /services  301
+/index.php/contact/*   /contact   301
+/index.php/contact     /contact   301
+/index.php             /          301

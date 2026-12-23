@@ -15,6 +15,13 @@
   const IG_REEL = PROTO + 'www.instagram.com/reel/';
   const DRAFT_KEY = 'cb_cms_draft_v1';
 
+  // 2026-12-15 -> 15 Dec 2026
+  function niceDate(str) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+    if (!m) return str || '';
+    return Number(m[3]) + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m[2] - 1] + ' ' + m[1];
+  }
+
   function escHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -416,7 +423,7 @@
             : '') +
           '<div class="insight-card__meta">' +
             '<span class="media-chip media-chip--gold">' + escHtml(p.category || 'Update') + '</span>' +
-            '<span class="insight-card__date">' + escHtml(p.date || '') + '</span>' +
+            '<span class="insight-card__date">' + escHtml(niceDate(p.date)) + '</span>' +
           '</div>' +
           '<h3 class="insight-card__title">' + escHtml(p.title) + '</h3>' +
           '<p class="insight-card__summary">' + escHtml(p.summary || '') + '</p>' +
@@ -428,7 +435,7 @@
     const openPost = (post) => {
       if (!postModal) return;
       if (postCat) postCat.textContent = post.category || 'Corporate Update';
-      if (postDate) postDate.textContent = post.date || '';
+      if (postDate) postDate.textContent = niceDate(post.date);
       if (postTitle) postTitle.textContent = post.title || '';
       if (postImg) {
         if (post.image) {

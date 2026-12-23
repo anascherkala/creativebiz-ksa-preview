@@ -11,7 +11,7 @@ window.CREATIVE_BIZ_DATA = {
     "instagram": "https://www.instagram.com/creativebizksa/",
     "linkedin": "https://www.linkedin.com/company/creativebizksa/",
     "tiktok": "https://www.tiktok.com/@creativebizksa",
-    "youtube": "https://www.tiktok.com/@creativebizksa",
+    "youtube": "https://www.youtube.com/@CreativeBizKSA",
     "facebook": "https://www.facebook.com/profile.php?id=61576239556587",
     "whatsapp": "https://api.whatsapp.com/message/7VILKE7UFS7WE1?autoload=1&app_absent=0",
     "chairman-linkedin": "https://www.linkedin.com/in/abdul-latheef-creativebiz?utm_source=share_via&utm_content=profile&utm_medium=member_ios",

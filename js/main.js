@@ -35,6 +35,17 @@
     document.querySelectorAll('[data-map="dammam"]').forEach((el) => { if (data.maps.dammam) el.setAttribute('src', data.maps.dammam); });
   }
 
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = Math.max(2027, new Date().getFullYear()); });
+
+  /* Endless review strip: each review is written once in the page, the copy is made here */
+  document.querySelectorAll('.marquee-track').forEach((track) => {
+    Array.from(track.children).forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.appendChild(copy);
+    });
+  });
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 1. INJECT SCROLLING NEON PROGRESS BAR RIGHT BELOW NAVBAR */
@@ -219,13 +230,33 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
-      const fullName = ((fd.get('first_name') || '') + ' ' + (fd.get('last_name') || '')).trim() || 'Investor';
+      const get = (k) => String(fd.get(k) || '').trim();
+      const name = (get('first_name') + ' ' + get('last_name')).trim();
+      const lines = [
+        'Hello Creative Biz, I would like a free consultation.',
+        '',
+        'Name: ' + name,
+        'Email: ' + get('email'),
+        'Service: ' + get('service'),
+      ];
+      if (get('message')) lines.push('Message: ' + get('message'));
+      const number = String(data.phone1 || '+966532969536').replace(/\D/g, '');
+      const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
+
+      // Never say "received": the visitor still has to press Send in WhatsApp
       const feedback = form.querySelector('.form-feedback');
       if (feedback) {
-        feedback.textContent = 'Thank you, ' + fullName + '! Your consultation request is received. Our KSA setup consultants in Jeddah & Dammam will contact you shortly.';
+        feedback.textContent = 'WhatsApp is opening with your details. Please press Send there to reach us. ';
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Not opened? Tap here.';
+        link.style.textDecoration = 'underline';
+        feedback.appendChild(link);
         feedback.classList.add('show', 'form-feedback--success');
       }
-      form.reset();
+      window.open(url, '_blank', 'noopener');
     });
   });
 
