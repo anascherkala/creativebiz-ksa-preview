@@ -3,8 +3,8 @@
 
    After launch day: change  ENABLED = true  to  false. That is all.
 
-   Visitors see the curtain when they open the home page. Refreshing the page
-   brings it back (useful for rehearsal). Moving between pages does not.
+   The curtain comes every time the home page is opened or refreshed.
+   Only coming back from the Services or Contact page skips it.
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,14 +12,17 @@
   const ENABLED = true;
   const BUTTON_TEXT = 'Launch Website';
 
-  const SEEN = 'cbLaunchSeen';
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!ENABLED || /[?&]nocurtain/.test(location.search)) return;
+  // Skip only when the visitor comes back from our own Services or Contact page
   try {
     const nav = performance.getEntriesByType('navigation')[0];
-    if (sessionStorage.getItem(SEEN) && !(nav && nav.type === 'reload')) return;
+    const type = nav ? nav.type : 'navigate';
+    const from = document.referrer ? new URL(document.referrer) : null;
+    const inside = from && from.origin === location.origin && /\/(services|contact)(\.html)?$/.test(from.pathname);
+    if (type === 'back_forward' || (inside && type !== 'reload')) return;
   } catch (_) {}
 
   /* ---------- 1. Build the layer above the website ---------- */
@@ -424,7 +427,6 @@
   function launch() {
     if (started || !el.classList.contains('is-ready')) return;
     started = clock || 0.001;
-    try { sessionStorage.setItem(SEEN, '1'); } catch (_) {}
     if (!location.hash) window.scrollTo(0, 0);
     if (!gl || reduced) {
       el.classList.add('launch--simple', 'is-opening');
